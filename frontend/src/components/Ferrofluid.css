@@ -1,0 +1,15 @@
+.ferrofluid-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Re-enable pointer events on the Ferrofluid canvas so mouse interaction
+   works, even though .page-bg sets pointer-events: none on the wrapper.
+   The canvas sits behind .page (z-index: 1) so it cannot swallow clicks
+   on the actual UI — it only receives pointer events when the cursor is
+   over the exposed background area between/around UI elements. */
+.page-bg .ferrofluid-container canvas {
+  pointer-events: auto;
+}

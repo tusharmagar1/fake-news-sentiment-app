@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Data / models
+evaluation/data/*.csv
+evaluation/data/*.tsv
+evaluation/confusion_matrix.png
+*.log
+
+# Env
+.env
+.env.local
+
+# OS
+.DS_Store

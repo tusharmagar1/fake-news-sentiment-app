@@ -1,0 +1,24 @@
+/* ============================================================
+   SplitText – internal styles for GSAP split wrappers
+   
+   These rules target only the elements created by GSAP's
+   SplitText plugin.  They must NOT override .masthead__title
+   (font-family, size, weight, color, margin, line-height) —
+   all of that is inherited from App.styles.css.
+   ============================================================ */
+
+/* No display override — inherits block from the tag (h1, p, etc.) */
+
+.split-line {
+  display: block;
+  text-align: inherit;
+}
+
+.split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split-char {
+  display: inline-block;
+}

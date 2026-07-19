@@ -1,0 +1,172 @@
+/* ============================================================
+   TubelightNavbar.css
+   Maps the original Tailwind/shadcn component to the app's
+   existing CSS-variable design system.
+
+   Token reference:
+     --ink-900   #14181b   (deepest background)
+     --ink-800   #1b2024   (surface / bg-muted)
+     --rule      #333a3f   (border)
+     --text-hi   #f3f1e9   (primary text)
+     --text-lo   #9aa1a6   (muted / secondary text)
+     --developing #c99a3d  (amber accent = "lamp" primary color)
+     --font-mono             monospace family
+     --font-body             body family
+   ============================================================ */
+
+/* ── Outer wrapper: fixed, centred horizontally ── */
+.tubelight-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  /* Bottom on mobile, top on larger screens */
+  bottom: 24px;
+}
+
+@media (min-width: 640px) {
+  .tubelight-nav {
+    top: 20px;
+    bottom: auto;
+  }
+}
+
+/* ── Pill container ── */
+.tubelight-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(20, 24, 27, 0.55); /* --ink-900 @ 55 % */
+  border: 1px solid var(--rule);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 4px;
+  border-radius: 999px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+/* ── Individual nav button ── */
+.tubelight-nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(243, 241, 233, 0.65); /* --text-hi @ 65 % */
+  white-space: nowrap;
+  transition: color 0.2s ease;
+  /* text sits above the lamp motion.div */
+  z-index: 1;
+}
+
+.tubelight-nav__item:hover {
+  color: var(--text-hi);
+}
+
+/* Active item gets the accent color */
+.tubelight-nav__item--active {
+  color: var(--developing);
+}
+
+/* The text label (hidden on small screens) */
+.tubelight-nav__label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .tubelight-nav__label {
+    display: inline;
+  }
+  .tubelight-nav__icon {
+    display: none;
+  }
+}
+
+/* On mobile only show icons — keep buttons square */
+@media (max-width: 639px) {
+  .tubelight-nav__item {
+    padding: 10px 14px;
+  }
+  .tubelight-nav__icon {
+    display: flex;
+  }
+}
+
+/* ── Lamp (framer-motion animated background div) ── */
+.tubelight-lamp {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(201, 154, 61, 0.08); /* --developing @ 8 % */
+  /* sits behind the button text */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* The neon tube bar at the TOP of the active pill */
+.tubelight-lamp__tube {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44%;
+  height: 3px;
+  background: var(--developing);
+  border-radius: 0 0 4px 4px;
+  overflow: visible;
+}
+
+/* Outer halo blur */
+.tubelight-lamp__glow--outer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180%;
+  height: 24px;
+  background: var(--developing);
+  opacity: 0.18;
+  filter: blur(10px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Inner tighter glow */
+.tubelight-lamp__glow--inner {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 16px;
+  background: var(--developing);
+  opacity: 0.12;
+  filter: blur(5px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Tiny pinpoint at the tube surface */
+.tubelight-lamp__glow--core {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 8px;
+  background: var(--developing);
+  opacity: 0.22;
+  filter: blur(2px);
+  border-radius: 50%;
+  pointer-events: none;
+}

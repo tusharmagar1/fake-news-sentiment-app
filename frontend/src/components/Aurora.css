@@ -1,0 +1,16 @@
+/* Aurora.css
+   The component itself fills whatever container it's placed in.
+   Positioning (fixed, z-index, pointer-events) is handled by the
+   parent Background component so Aurora stays reusable. */
+
+.aurora-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.aurora-container canvas {
+  display: block;
+  width: 100% !important;   /* override OGL inline style */
+  height: 100% !important;
+}

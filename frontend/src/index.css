@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --ink-900: #14181b;
+  --ink-800: #1b2024;
+  --ink-700: #232a2f;
+  --paper: #efe9da;
+  --paper-dim: #e2dcc9;
+  --rule: #333a3f;
+  --rule-soft: #2a3034;
+  --text-hi: #f3f1e9;
+  --text-lo: #9aa1a6;
+  --ink-on-paper: #1c1a15;
+  --ink-on-paper-lo: #6b6656;
+
+  --verified: #4c9a6a;
+  --verified-dim: #345c42;
+  --disputed: #c65d4b;
+  --disputed-dim: #6e3229;
+  --developing: #c99a3d;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink-900: #efe9da;      /* Page background is paper */
+  --ink-800: #e6e0d0;      /* Card background is paper-dim, slightly lighter than e2dcc9 for readability */
+  --ink-700: #dcd6c5;
+  --text-hi: #1c1a15;      /* Text hi is ink-on-paper */
+  --text-lo: #6b6656;      /* Text lo is ink-on-paper-lo */
+  --rule: #c8c1b0;
+  --rule-soft: #d8d1c0;
+
+  --verified-dim: #2a613d; /* Darker green for text readability on light paper */
+  --disputed-dim: #8e382b; /* Darker red for text readability on light paper */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ink-900);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(76, 154, 106, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(198, 93, 75, 0.06), transparent 40%);
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--developing);
+  color: var(--ink-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--developing);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,101 @@
+/* BatchDashboard.css */
+
+.batch-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.batch-dashboard__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .batch-dashboard__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.dashboard-card {
+  padding: 16px 20px;
+  background: var(--ink-800);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 240px;
+  box-sizing: border-box;
+}
+
+.dashboard-card--full {
+  height: 260px;
+}
+
+.dashboard-card__title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-hi);
+  margin: 0 0 8px;
+}
+
+.dashboard-card__chart-wrap {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0; /* allow shrinking inside flex */
+}
+
+.dashboard-card__meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-lo);
+  text-align: center;
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+/* Custom chart tooltip matching fact-checking design system */
+.chart-tooltip {
+  background: var(--ink-900);
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.chart-tooltip__label {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-hi);
+  margin: 0 0 4px;
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-tooltip__val {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--developing);
+  margin: 0;
+}
+
+/* Recharts overrides to match typography */
+.recharts-default-legend {
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  color: var(--text-lo) !important;
+}
+
+.recharts-legend-item-text {
+  color: var(--text-lo) !important;
+  margin-left: 4px !important;
+}

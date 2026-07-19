@@ -1,0 +1,52 @@
+/* CredibilityBadge.css */
+
+.credibility-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 12px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.credibility-badge--reliable {
+  background: rgba(76, 154, 106, 0.15);
+  border: 1px solid rgba(76, 154, 106, 0.4);
+  color: var(--verified-dim);
+}
+
+.credibility-badge--caution {
+  background: rgba(201, 154, 61, 0.15);
+  border: 1px solid rgba(201, 154, 61, 0.4);
+  color: #7a5e10;
+}
+
+[data-theme="light"] .credibility-badge--caution {
+  color: #7a5e10;
+}
+
+.credibility-badge--unknown {
+  background: rgba(154, 161, 166, 0.12);
+  border: 1px solid rgba(154, 161, 166, 0.3);
+  color: var(--text-lo);
+}
+
+.credibility-badge__icon {
+  font-size: 12px;
+  font-style: normal;
+}
+
+.credibility-badge__disclaimer {
+  font-size: 9px;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  cursor: help;
+}
